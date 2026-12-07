@@ -1,0 +1,55 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Build & Validate
+    runs-on: ubuntu-latest
+
+    env:
+      DATABASE_URL: 'postgresql://dummy:dummy@localhost:5432/dummy'
+      BETTER_AUTH_SECRET: 'dummy_secret_at_least_32_characters_long'
+      BETTER_AUTH_URL: 'http://localhost:3000'
+      GEMINI_API_KEY: 'dummy_gemini_api_key'
+      NEXT_PUBLIC_APP_URL: 'http://localhost:3000'
+      AWS_REGION: 'auto'
+      AWS_S3_BUCKET_NAME: 'dummy-bucket'
+      AWS_ACCESS_KEY_ID: 'dummy-access-key-id'
+      AWS_SECRET_ACCESS_KEY: 'dummy-secret-access-key'
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        run: pnpm run db:generate
+
+      - name: Check Code Formatting
+        run: pnpm run format:check
+
+      - name: Run ESLint Linter
+        run: pnpm run lint
+
+      - name: Run TypeScript Type Check
+        run: pnpm run typecheck
+
+      - name: Build Next.js Application
+        run: pnpm run build

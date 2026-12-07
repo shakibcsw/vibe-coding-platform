@@ -1,0 +1,23 @@
+# build and runtime files
+.next/
+node_modules/
+dist/
+build/
+out/
+.pnpm-store/
+
+# locks
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# database and generated files
+generated/
+prisma/migrations/
+
+# legacy/reference directories that should not be formatted
+tmp/
+sketch-design-with-ai-main/
+
+# media and static assets
+public/

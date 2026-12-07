@@ -1,0 +1,71 @@
+import React, { SVGProps } from 'react';
+
+export interface LogoIconProps extends SVGProps<SVGSVGElement> {
+  className?: string;
+  fill?: string;
+  size?: number | string;
+  style?: React.CSSProperties;
+}
+
+export const LogoIcon = ({
+  className,
+  fill = 'currentColor',
+  size = 48,
+  style,
+  ...rest
+}: LogoIconProps): React.ReactElement => {
+  const finalStyle: React.CSSProperties = {
+    ...style,
+  };
+
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 48 48"
+      width={size}
+      height={size}
+      className={className}
+      style={finalStyle}
+      {...rest}
+    >
+      <g fill={fill}>
+        <path d="m35.8177 36.8043c-.5005 1.0368-1.5503 1.6957-2.7016 1.6957h-16.3076c-2.2193 0-3.6703-2.3261-2.6944-4.3193l11.2624-23c.5037-1.0286 1.5491-1.6807 2.6944-1.6807h16.1486c2.212 0 3.6633 2.3122 2.7017 4.3042z" />
+        <path
+          d="m6.87054 26.7399c1.05114 2.3025 4.30556 2.3487 5.42166.077l6.3838-12.9941c.9793-1.9934-.4716-4.3228-2.6926-4.3228h-12.31585c-2.18399 0-3.6360556 2.2591-2.729061 4.2459z"
+          opacity=".5"
+        />
+      </g>
+    </svg>
+  );
+};
+
+export interface LogoWithTextProps {
+  className?: string;
+  iconSize?: number | string;
+  iconFill?: string;
+  textSize?: string;
+  style?: React.CSSProperties;
+}
+
+export const Logo = ({
+  className = '',
+  iconSize = 30,
+  iconFill = 'currentColor',
+  textSize = '1.3rem',
+  style,
+}: LogoWithTextProps): React.ReactElement => {
+  return (
+    <div className={`flex items-center gap-3 ${className}`} style={style}>
+      <LogoIcon size={iconSize} fill={iconFill} />
+      <span
+        style={{
+          fontSize: textSize,
+          fontWeight: 700,
+          letterSpacing: '-0.02em',
+        }}
+      >
+        Vibe
+      </span>
+    </div>
+  );
+};

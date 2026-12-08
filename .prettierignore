@@ -13,7 +13,9 @@ yarn.lock
 
 # database and generated files
 generated/
+src/generated/
 prisma/migrations/
+starters/
 
 # legacy/reference directories that should not be formatted
 tmp/

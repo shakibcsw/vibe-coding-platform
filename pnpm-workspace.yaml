@@ -4,8 +4,5 @@ allowBuilds:
   msw: true
   prisma: true
   protobufjs: true
-  sharp: true
-  unrs-resolver: true
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+  sharp: false
+  unrs-resolver: false
